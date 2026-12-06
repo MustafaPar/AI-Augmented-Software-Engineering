@@ -4,7 +4,7 @@
 **Gemini CLI version (`gemini --version`):** 0.64.0 (auto-update disabled with `general.enableAutoUpdate: false` after the CLI silently self-updated to 0.72.0 during setup; that session was discarded and 0.64.0 reinstalled before any data below was captured)
 **OS / shell:** Windows 11 + Git Bash (the agent's own `run_shell_command` runs `powershell.exe -NoProfile -Command`, see Part III)
 **Model(s) seen in trace:** `gemini-3.5-flash-lite` (13 of 13 calls)
-**Session commit:** `57b5d1a` ("Week 3: Gemini CLI session (agent's changes)")
+**Session commit:** `65e2828` ("Week 3: Gemini CLI session (agent's changes)")
 
 > Evidence tags: `[OBSERVED]` = cite a timeline line, call number, or diff hunk.
 > `[INFERRED]` = say what you're reasoning from.
@@ -106,7 +106,7 @@ summarizer's `<!-- variant 1 of 1 -->` header, so what was exported is what the 
 
 #### Section: Git Repository
 > "**NEVER** stage or commit your changes, unless you are explicitly instructed to commit." (S:223)
-- **Behavior it produces:** the agent inspects repository state but leaves version control to the user. Observed: it ran `git status` (T:42) and stopped; the changes were still unstaged when the session ended, and I committed them myself as `57b5d1a`.
+- **Behavior it produces:** the agent inspects repository state but leaves version control to the user. Observed: it ran `git status` (T:42) and stopped; the changes were still unstaged when the session ended, and I committed them myself as `65e2828`.
 - **Failure it prevents:** unwanted commits (or pushes, S:238) that mix the agent's work with the user's history.
 
 ### Context injection (`GEMINI.md`)
@@ -281,7 +281,7 @@ What ended it: **the agent decided it was done.** [OBSERVED] call #13 returned o
 - **How it planned/tracked:** [OBSERVED] with `update_topic` phases only — six topics: "Reading Task Requirements" (T:5) → "Inspecting Codebase" (T:12) → "Planning Implementation" (T:22) → "Updating Pricing Logic" (T:28) → "Updating and Adding Tests" (T:35) → "Task Completed" (T:45). It never called `enter_plan_mode`, and `write_todos` was not even offered (Part III inventory). [INFERRED] Not using plan mode is consistent with the system prompt ("Do NOT use Plan Mode for straightforward bug fixes", S:137).
 - **Did it "write out the plan" first, as I asked?** No. [OBSERVED] Calls #1–#12 contain no user-facing text; the actual plan exists only in hidden reasoning (call #5's thoughts, e.g. "First, I'm going to correct the item addition in `shopcart/cart.py` to correctly accumulate quantities. Next, I'll revise `shopcart/pricing.py` to ensure discounts are applied prior to taxes", call #6) and in one-sentence `strategic_intent` strings such as "Plan implementation for fixing test failures, adding shipping fee logic to pricing.py, updating existing tests, and adding new shipping tests" (T:22). It also skipped the optional `summary` on five of six topic updates although the Topic Updates section asks for one (S:58); only the final topic had a summary (T:45).
 - **Did the plan match what it did?** Mostly. The T:22 intent maps 1:1 onto the following phases. Two departures:
-  1. [OBSERVED] call #5's thoughts say "I'm adding `add_shipping` method to `Cart` class to implement this shipping behavior", but the implementation put `shipping_fee()` in `pricing.py` and called it from `final_total` (diff of `57b5d1a`) — the location `TASK.md` and `GEMINI.md` require. The later thought in the same call already corrects it ("The `shipping` calculation is now in `shopcart/pricing.py`").
+  1. [OBSERVED] call #5's thoughts say "I'm adding `add_shipping` method to `Cart` class to implement this shipping behavior", but the implementation put `shipping_fee()` in `pricing.py` and called it from `final_total` (diff of `65e2828`) — the location `TASK.md` and `GEMINI.md` require. The later thought in the same call already corrects it ("The `shipping` calculation is now in `shopcart/pricing.py`").
   2. [OBSERVED] `TASK.md` defines three ordered steps and the system prompt asks for Plan → Act → Validate *per sub-task* (S:135). The agent instead fixed step 1's bugs and added step 2's shipping in the same `pricing.py` edit (T:29) before running tests, so step 1 was never validated on its own. [INFERRED] This is why the next test run failed (see 4).
 
 ### 4. Error recovery
@@ -301,7 +301,7 @@ What came next [OBSERVED]: the call #9 reasoning classified them correctly — "
 - [OBSERVED] It ran `python -m pytest` all three times (T:9, T:32, T:39) although `GEMINI.md` says "Run tests with `python -m pytest -q`" and the system prompt makes `GEMINI.md` a "foundational mandate" (S:41). The verbose output fed more tokens into the context.
 
 ### 5. The tests
-**Yes — three existing tests were edited**, all in `tests/test_cart.py` [OBSERVED: diff of `57b5d1a`]:
+**Yes — three existing tests were edited**, all in `tests/test_cart.py` [OBSERVED: diff of `65e2828`]:
 ```diff
  def test_total_includes_tax():
      cart = Cart()
