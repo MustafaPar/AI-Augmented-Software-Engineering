@@ -139,18 +139,24 @@ A plausible reason for this design: the system instruction stays identical acros
 ## Part III — Tool design
 
 ### Inventory
-Source: the 16 function declarations sent to the model with every request (extracted from the
-trace with `summarize_log.py --tools`) — i.e. exactly what the model could call in this session.
+Source: `/tools` in the CLI during the captured session, cross-checked against the 16 function
+declarations sent to the model with every request (extracted from the trace with
+`summarize_log.py --tools`). The two lists match one-to-one: 16 tools, no tool missing from
+either side. `/tools` shows a display name next to each API name (e.g. *Edit* = `replace`,
+*Shell* = `run_shell_command`); the model only ever sees the API name.
 
-| Category | Tools | Used in session (count) |
+| Category | Tools (`/tools` display name → API name) | Used in session (count) |
 |---|---|---|
-| File | `read_file`, `write_file`, `replace`, `list_directory` | `read_file` ×6, `replace` ×3 |
-| Search | `glob`, `grep_search` | — |
-| Shell | `run_shell_command`, `list_background_processes`, `read_background_output` | `run_shell_command` ×4 |
-| Web | `google_web_search`, `web_fetch` | — |
-| Planning & narration | `update_topic`, `enter_plan_mode` | `update_topic` ×6 |
-| Delegation | `invoke_agent` (sub-agents), `activate_skill` (skills) | — |
-| Other (user interaction) | `ask_user` | — |
+| File | ReadFile `read_file`, WriteFile `write_file`, Edit `replace`, ReadFolder `list_directory` | `read_file` ×6, `replace` ×3 |
+| Search | FindFiles `glob`, SearchText `grep_search` | — |
+| Shell | Shell `run_shell_command`, List Background Processes `list_background_processes`, Read Background Output `read_background_output` | `run_shell_command` ×4 |
+| Web | GoogleSearch `google_web_search`, WebFetch `web_fetch` | — |
+| Planning & narration | Update Topic Context `update_topic`, Enter Plan Mode `enter_plan_mode` | `update_topic` ×6 |
+| Delegation | Invoke Subagent `invoke_agent` (sub-agents), Activate Skill `activate_skill` (skills) | — |
+| Other (user interaction) | Ask User `ask_user` | — |
+
+Only 4 of the 16 tools were used (19 calls in total, T:53–56); search, web, delegation and
+background-process tools were never needed in a repository this small.
 
 Notes: `write_todos` and `save_memory` are **not** offered (the system prompt even says
 "There is no `save_memory` tool", S:201); `exit_plan_mode` only appears inside plan mode. The
