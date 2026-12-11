@@ -3,14 +3,14 @@
 **Repository:** https://github.com/MustafaPar/week10-llm-gateway
 
 All model calls go through one LiteLLM choke point. Easy tasks run on a local Ollama model and
-hard tasks on a hosted Gemini model, and each route falls back to the other provider. I measured
-the 20 routed runs and two comparison runs with real calls.
+hard tasks on a hosted Gemini model, and each route falls back to the other provider. Claude Code
+measured the 20 routed runs and two comparison runs with real calls.
 
 | Deliverable | Link |
 |---|---|
 | Gateway, routing and fallback | [`starter/gateway_app.py`](https://github.com/MustafaPar/week10-llm-gateway/blob/main/starter/gateway_app.py) |
 | Writeup: config, results table, policy, savings, what I learned | [`writeup.md`](https://github.com/MustafaPar/week10-llm-gateway/blob/main/writeup.md) |
-| Raw request logs, summary, hand grades, fallback demo | [`starter/results/`](https://github.com/MustafaPar/week10-llm-gateway/tree/main/starter/results) |
+| Raw request logs, summary, Claude Code's grades, fallback demo | [`starter/results/`](https://github.com/MustafaPar/week10-llm-gateway/tree/main/starter/results) |
 
 - **Routing:**
   - easy (sentiment) → `ollama/llama3.1:8b`, local, $0;
@@ -23,7 +23,7 @@ the 20 routed runs and two comparison runs with real calls.
   | Route | Mean latency | Cost per request | Quality |
   |---|---|---|---|
   | easy | 0.32 s | $0 | 8/10 |
-  | hard | 1.46 s | $0.000975 | 20/20 (hand graded) |
+  | hard | 1.46 s | $0.000975 | 20/20 (graded by Claude Code) |
 
 - **Policy and savings:**
   - The routed policy saves an **estimated 80%** compared with always using `gemini-3.6-flash`. This extrapolates from the 5 of 10 hard requests that answered; the measured costs alone support at least 60% (see the writeup).
