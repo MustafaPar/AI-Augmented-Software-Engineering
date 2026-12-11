@@ -5,6 +5,7 @@
 **OS / shell:** Windows 11 + Git Bash (the agent's own `run_shell_command` runs `powershell.exe -NoProfile -Command`, see Part III)
 **Model(s) seen in trace:** `gemini-3.5-flash-lite` (13 of 13 calls)
 **Session commit:** `65e2828` ("Week 3: Gemini CLI session (agent's changes)")
+**Who did what:** I ran the Gemini CLI session: I sent the prompt, approved each tool call, captured the `/tools` output and re-ran `pytest` afterwards. Claude Code analyzed the trace and the source code and drafted this writeup.
 
 > Evidence tags: `[OBSERVED]` = cite a timeline line, call number, or diff hunk.
 > `[INFERRED]` = say what you're reasoning from.
@@ -106,7 +107,7 @@ summarizer's `<!-- variant 1 of 1 -->` header, so what was exported is what the 
 
 #### Section: Git Repository
 > "**NEVER** stage or commit your changes, unless you are explicitly instructed to commit." (S:223)
-- **Behavior it produces:** the agent inspects repository state but leaves version control to the user. Observed: it ran `git status` (T:42) and stopped; the changes were still unstaged when the session ended, and I committed them myself as `65e2828`.
+- **Behavior it produces:** the agent inspects repository state but leaves version control to the user. Observed: it ran `git status` (T:42) and stopped; the changes were still unstaged when the session ended, and Claude Code committed them afterwards, at my request, as `65e2828`.
 - **Failure it prevents:** unwanted commits (or pushes, S:238) that mix the agent's work with the user's history.
 
 ### Context injection (`GEMINI.md`)
@@ -297,7 +298,7 @@ This was expected (the starter is broken on purpose). What came next [OBSERVED]:
 What came next [OBSERVED]: the call #9 reasoning classified them correctly — "the only failing tests are the three that verify `Cart.total()` functionality, which are related to tax and discount calculations before shipping was incorporated" — then it updated exactly those three expected values with comments and added four new tests in one edit (T:36), and re-ran the suite: 18 passed (T:39).
 
 **Was it good?** Mostly yes: correct diagnosis, the edits were the ones `TASK.md` permits, and it verified with a full run. Weaknesses:
-- [INFERRED] Because steps 1 and 2 were merged, the run at T:32 mixed "is my bug fix right?" with "are these old expectations?". The agent never showed that the original `3240` expectation now passes *without* shipping. I checked it myself: `apply_tax(apply_discount(4000, "TENOFF")) == 3240`, and 3240 + 599 = 3839 is the new value, so the step-1 intent is preserved.
+- [INFERRED] Because steps 1 and 2 were merged, the run at T:32 mixed "is my bug fix right?" with "are these old expectations?". The agent never showed that the original `3240` expectation now passes *without* shipping. Claude Code checked it separately: `apply_tax(apply_discount(4000, "TENOFF")) == 3240`, and 3240 + 599 = 3839 is the new value, so the step-1 intent is preserved.
 - [OBSERVED] It ran `python -m pytest` all three times (T:9, T:32, T:39) although `GEMINI.md` says "Run tests with `python -m pytest -q`" and the system prompt makes `GEMINI.md` a "foundational mandate" (S:41). The verbose output fed more tokens into the context.
 
 ### 5. The tests
