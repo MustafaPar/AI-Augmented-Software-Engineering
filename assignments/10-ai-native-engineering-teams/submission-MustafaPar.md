@@ -26,7 +26,7 @@ the 20 routed runs and two comparison runs with real calls.
   | hard | 1.46 s | $0.000975 | 20/20 (hand graded) |
 
 - **Policy and savings:**
-  - The routed policy saves **≥ 80%** compared with always using `gemini-3.6-flash` (a lower bound from partly measured costs; see the writeup).
+  - The routed policy saves an **estimated 80%** compared with always using `gemini-3.6-flash`. This extrapolates from the 5 of 10 hard requests that answered; the measured costs alone support at least 60% (see the writeup).
   - It saves only **0.9%** (fully measured) compared with always using Flash-Lite, because the one-word sentiment
     answer is nearly free either way. The writeup explains why.
 - **Measurement issues, reported as they happened:**
