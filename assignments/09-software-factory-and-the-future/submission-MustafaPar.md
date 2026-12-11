@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/MustafaPar/week9-event-rsvp
 
-I generated the Event RSVP app with bolt.new from `starter/PROMPT.md` and exported it to
-`event-rsvp/`. I then evaluated it against its real database, using the same public client a
+The Event RSVP app was generated with bolt.new from `starter/PROMPT.md` and exported to
+`event-rsvp/`. I signed in to Bolt; Claude Code operated it, then evaluated the app against its real database, using the same public client a
 visitor's browser uses, and in a real browser.
 
 | Deliverable | Link |
@@ -14,13 +14,13 @@ visitor's browser uses, and in a real browser.
 | Evidence: probe output per version, Bolt's replies, screenshot | [`evidence/`](https://github.com/MustafaPar/week9-event-rsvp/tree/main/evidence) |
 
 - **Iterations:** 3 prompts to Bolt: the spec unchanged, then two re-prompts built on test evidence.
-  These produced 3 versions of one app, followed by hand fixes.
+  These produced 3 versions of one app, followed by fixes made outside Bolt.
 - **Fixed by re-prompting Bolt:**
   - Concurrent "yes" RSVPs overbooked an event in 5 of 10 runs; after the fix, 0 of 10.
   - Capacity could be lowered below the number of attendees. Bolt's first fix broke every capacity
     decrease, and a second re-prompt fixed that regression.
   - Attendee emails were public, and any visitor could overwrite another person's RSVP.
-- **Fixed by hand:**
+- **Fixed outside Bolt, by Claude Code:**
   - Links did not match the hash router, so the create, detail and edit pages could not be reached
     from the UI (present in all Bolt versions).
   - Every event page was blank after Bolt's privacy change (a regression introduced in v2).
